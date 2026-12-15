@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-ita-confindustria
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.confindustriaindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-ita-confindustria")
+  (:iri-base "https://itonami.cloud/ns/confindustria-industry-rule-catalog#")
+
+  (class :confindustria-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:confindustria-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :confindustria-industry-rule-catalog/ruleId)
+    (:required [:confindustria-industry-rule-catalog/ruleId :confindustria-industry-rule-catalog/ruleTitle :confindustria-industry-rule-catalog/ruleCategory :confindustria-industry-rule-catalog/effectiveDate :confindustria-industry-rule-catalog/revisionCount :confindustria-industry-rule-catalog/isEnforced :confindustria-industry-rule-catalog/classificationId])
+    (:invariant "An IndustryRule must have exactly one SectorClassification and its effectiveDate must not be null.")
+    (:meaning "Ensures that every industry rule has a valid sector classification, effective date, and enforcement status before publication."))
+
+  (class :confindustria-industry-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:confindustria-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :confindustria-industry-rule-catalog/memberId)
+    (:required [:confindustria-industry-rule-catalog/memberId :confindustria-industry-rule-catalog/organizationName :confindustria-industry-rule-catalog/membershipTier :confindustria-industry-rule-catalog/joinDate :confindustria-industry-rule-catalog/annualRevenueEur :confindustria-industry-rule-catalog/isActive])
+    (:invariant "A ComplianceEvent must reference exactly one MemberOrganization and one IndustryRule; resolutionDate is required only when isResolved is tru")
+    (:meaning "Guarantees that compliance events are always linked to both a member organization and an industry rule, and that resolution is only possible"))
+
+  (class :confindustria-industry-rule-catalog/ComplianceEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:confindustria-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :confindustria-industry-rule-catalog/eventId)
+    (:required [:confindustria-industry-rule-catalog/eventId :confindustria-industry-rule-catalog/eventDate :confindustria-industry-rule-catalog/eventDescription :confindustria-industry-rule-catalog/severityLevel :confindustria-industry-rule-catalog/isResolved :confindustria-industry-rule-catalog/resolutionDate :confindustria-industry-rule-catalog/memberId :confindustria-industry-rule-catalog/ruleId])
+    (:invariant "An AuditLedgerEntry must have non-null previousStateHash and newStateHash, and changeTimestamp must be monotonically increasing per actorId.")
+    (:meaning "Enforces that audit ledger entries are append-only and that each entry records both previous and new state hashes for tamper detection."))
+
+  (class :confindustria-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:confindustria-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :confindustria-industry-rule-catalog/ledgerEntryId)
+    (:required [:confindustria-industry-rule-catalog/ledgerEntryId :confindustria-industry-rule-catalog/actorId :confindustria-industry-rule-catalog/changeTimestamp :confindustria-industry-rule-catalog/changeType :confindustria-industry-rule-catalog/previousStateHash :confindustria-industry-rule-catalog/newStateHash :confindustria-industry-rule-catalog/eventId])
+    (:invariant "A SectorClassification's parentClassificationId must either be null (root) or reference an existing SectorClassification with a lower orderI")
+    (:meaning "Maintains the ISIC-aligned hierarchical structure of sector classifications, ensuring no orphaned or circular references."))
+
+  (class :confindustria-industry-rule-catalog/SectorClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:confindustria-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :confindustria-industry-rule-catalog/classificationId)
+    (:required [:confindustria-industry-rule-catalog/classificationId :confindustria-industry-rule-catalog/isicCode :confindustria-industry-rule-catalog/sectorName :confindustria-industry-rule-catalog/parentClassificationId :confindustria-industry-rule-catalog/orderInHierarchy :confindustria-industry-rule-catalog/isActive])
+    (:invariant "A RegulatoryTransparencyRecord with disclosureLevel 'full' must reference an IndustryRule where isEnforced is true.")
+    (:meaning "Controls the public accessibility of regulatory transparency records, ensuring disclosure levels are consistent with the associated rule's e"))
+
+  (class :confindustria-industry-rule-catalog/RegulatoryTransparencyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:confindustria-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :confindustria-industry-rule-catalog/transparencyId)
+    (:required [:confindustria-industry-rule-catalog/transparencyId :confindustria-industry-rule-catalog/publicationDate :confindustria-industry-rule-catalog/disclosureLevel :confindustria-industry-rule-catalog/accessUrl :confindustria-industry-rule-catalog/viewCount :confindustria-industry-rule-catalog/isPubliclyAccessible :confindustria-industry-rule-catalog/ruleId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A published record documenting the public disclosure status of a rule or compliance event for transparency purposes."))
+
+  (relation :confindustria-industry-rule-catalog/memberOrganizationComplianceEvents
+    (:from :confindustria-industry-rule-catalog/MemberOrganization)
+    (:to :confindustria-industry-rule-catalog/ComplianceEvent)
+    (:foreign-key :confindustria-industry-rule-catalog/memberId))
+
+  (relation :confindustria-industry-rule-catalog/industryRuleComplianceEvents
+    (:from :confindustria-industry-rule-catalog/IndustryRule)
+    (:to :confindustria-industry-rule-catalog/ComplianceEvent)
+    (:foreign-key :confindustria-industry-rule-catalog/ruleId))
+
+  (relation :confindustria-industry-rule-catalog/sectorClassificationsIndustryRules
+    (:from :confindustria-industry-rule-catalog/SectorClassification)
+    (:to :confindustria-industry-rule-catalog/IndustryRule)
+    (:foreign-key :confindustria-industry-rule-catalog/classificationId))
+
+  (relation :confindustria-industry-rule-catalog/auditLedgerEntriesForComplianceEvent
+    (:from :confindustria-industry-rule-catalog/ComplianceEvent)
+    (:to :confindustria-industry-rule-catalog/AuditLedgerEntry)
+    (:foreign-key :confindustria-industry-rule-catalog/eventId))
+
+  (relation :confindustria-industry-rule-catalog/regulatoryTransparencyRecordsForIndustryRule
+    (:from :confindustria-industry-rule-catalog/IndustryRule)
+    (:to :confindustria-industry-rule-catalog/RegulatoryTransparencyRecord)
+    (:foreign-key :confindustria-industry-rule-catalog/ruleId))
+
+  (action :confindustria-industry-rule-catalog/publish-industry-rule
+    (:target :confindustria-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a new industry rule and creates an initial audit ledger entry."))
+
+  (action :confindustria-industry-rule-catalog/record-compliance-event
+    (:target :confindustria-industry-rule-catalog/ComplianceEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new compliance or non-compliance event against a member organization and rule."))
+
+  (action :confindustria-industry-rule-catalog/resolve-compliance-event
+    (:target :confindustria-industry-rule-catalog/ComplianceEvent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a compliance event as resolved and logs the resolution in the audit ledger."))
+
+  (action :confindustria-industry-rule-catalog/update-member-organization-status
+    (:target :confindustria-industry-rule-catalog/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the active status or membership tier of a member organization."))
+
+  (action :confindustria-industry-rule-catalog/publish-transparency-record
+    (:target :confindustria-industry-rule-catalog/RegulatoryTransparencyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a public transparency record for an industry rule or compliance event."))
+
+)
