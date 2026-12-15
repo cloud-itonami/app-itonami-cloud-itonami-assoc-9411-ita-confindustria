@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-assoc-94-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiAssoc9411ItaCo",
+  "ontologySha256": "d85859f5a946a4d860cd72af297a918d705396c5237554574a60b16b35975019",
+  "ontologyMetadataSha256": "f6e4c1b324c2653d43498837c9f391171a4161ce4e591cf9c9b9fd6909047d94",
+  "sdkTreeSha256": "6feb1506e94624a0e01185d80390c3745c728bcfd3f4cc6c7e60a0243762105d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0ca8094349f8955f3d097c866f2aa6b1588e3d45013724cc0fa2bcc82d281f1e"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "388c0a7ca2578ad590d8f22f27c9fe67cd255ec393d81e90fe0258a8a70711d8"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "acab6265886fe1b7cb16ed9c42f34d82c9eaa9b0c340f5ee7d59ee495d93f12e"
+    },
+    {
+      "path": "sdk/ontology/actions/publishIndustryRule.ts",
+      "sha256": "b2d6bfbd43b37c1e3e48cca32d8fb736ffdefc16cca60f66664dd91898a440e4"
+    },
+    {
+      "path": "sdk/ontology/actions/publishTransparencyRecord.ts",
+      "sha256": "c7b3155bf6ba5e19772f4ea62ed39c7ad595ce831358d2c9d65b7707fbdf54e0"
+    },
+    {
+      "path": "sdk/ontology/actions/recordComplianceEvent.ts",
+      "sha256": "274dc5d41efee5b64996ce7b80514a7cf7969e4094de54b11c19e298d9f37c40"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveComplianceEvent.ts",
+      "sha256": "dc8d1ece9838aec5bc5339a961666a202d48ec5f1cf11386f76f45663669f3b6"
+    },
+    {
+      "path": "sdk/ontology/actions/updateMemberOrganizationStatus.ts",
+      "sha256": "f1d2ecb8a64f86e57e6f4d0e4d3159c1325a7474f1dadf77ac34ae99c01315b7"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "96cbfed0ac812c75814beb027e9236fb37d0b790e8173b52c49a3840d6513392"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "286972792ecf7fcf4e2f73200d61db6437d173e65eb9b0d9c91efa62bca08b9b"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "9164f690f3a0ded69f0907c1ba24bb40f93f58a2639687b7c86740cc228a1926"
+    },
+    {
+      "path": "sdk/ontology/objects/ComplianceEvent.ts",
+      "sha256": "dae58c884b49f59e335bb7d6cc71ac6e21d2fb5ed02d64ec5b0a3567b82c8d44"
+    },
+    {
+      "path": "sdk/ontology/objects/IndustryRule.ts",
+      "sha256": "45f526ca8db49d2de3c6af6f5e62e1a7b51b3292eff822119673f2b0f85d07c5"
+    },
+    {
+      "path": "sdk/ontology/objects/MemberOrganization.ts",
+      "sha256": "09592fc7352700f0c6f0b85e67dffd0b23c3f2a45b6f1ed10088d32059d73158"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryTransparencyRecord.ts",
+      "sha256": "c8f83dbecae0960320ad696d5df674fe26eb8ff079aee9f1b40a4c304f698bac"
+    },
+    {
+      "path": "sdk/ontology/objects/SectorClassification.ts",
+      "sha256": "19db72a7907b8aa745c07719c04b2d8403f23575a4024e405401b90223ca83fa"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
