@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
+import type { Assoc9411ItaConfindustriaSchemeEntry } from './Assoc9411ItaConfindustriaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryTransparencyRecord {
+export namespace Assoc9411ItaConfindustriaReceipt {
   export type PropertyKeys =
-    | 'accessUrl'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'disclosureLevel'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPubliclyAccessible'
-    | 'publicationDate'
-    | 'ruleId'
-    | 'transparencyId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'viewCount';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly industryRule: $SingleLinkAccessor<IndustryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411ItaConfindustriaSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AccessUrl'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly accessUrl: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DisclosureLevel'
-     */
-    readonly disclosureLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,27 +70,39 @@ export namespace RegulatoryTransparencyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyAccessible'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPubliclyAccessible: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationDate'
+     *   display name: 'ReceiptId'
      */
-    readonly publicationDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransparencyId'
+     *   display name: 'RootCid'
      */
-    readonly transparencyId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,44 @@ export namespace RegulatoryTransparencyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'ViewCount'
+     *   display name: 'VerifiedAt'
      */
-    readonly viewCount: $PropType['integer'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryTransparencyRecord, RegulatoryTransparencyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411ItaConfindustriaReceipt,
+    Assoc9411ItaConfindustriaReceipt.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryTransparencyRecord.Props = keyof RegulatoryTransparencyRecord.Props,
-  > = $Osdk.Instance<RegulatoryTransparencyRecord, OPTIONS, K>;
+    K extends keyof Assoc9411ItaConfindustriaReceipt.Props = keyof Assoc9411ItaConfindustriaReceipt.Props,
+  > = $Osdk.Instance<Assoc9411ItaConfindustriaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryTransparencyRecord.Props = keyof RegulatoryTransparencyRecord.Props,
+    K extends keyof Assoc9411ItaConfindustriaReceipt.Props = keyof Assoc9411ItaConfindustriaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryTransparencyRecord extends $ObjectTypeDefinition {
+export interface Assoc9411ItaConfindustriaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryTransparencyRecord';
-  primaryKeyApiName: 'transparencyId';
+  apiName: 'Assoc9411ItaConfindustriaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryTransparencyRecord.ObjectSet;
-    props: RegulatoryTransparencyRecord.Props;
-    linksType: RegulatoryTransparencyRecord.Links;
-    strictProps: RegulatoryTransparencyRecord.StrictProps;
-    requiredProps: 'transparencyId';
-    apiName: 'RegulatoryTransparencyRecord';
-    description: 'A published record documenting the public disclosure status of a rule or compliance event for transparency purposes.';
-    displayName: 'Regulatory Transparency Record';
+    objectSet: Assoc9411ItaConfindustriaReceipt.ObjectSet;
+    props: Assoc9411ItaConfindustriaReceipt.Props;
+    linksType: Assoc9411ItaConfindustriaReceipt.Links;
+    strictProps: Assoc9411ItaConfindustriaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411ItaConfindustriaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-ITA-CONFINDUSTRIA.';
+    displayName: 'ASSOC-9411-ITA-CONFINDUSTRIA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +163,30 @@ export interface RegulatoryTransparencyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      industryRule: $ObjectMetadata.Link<IndustryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411ItaConfindustriaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'transparencyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AccessUrl'
+       *   display name: 'CanonicalTargetId'
        */
-      accessUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DisclosureLevel'
-       */
-      disclosureLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,27 +208,39 @@ export interface RegulatoryTransparencyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyAccessible'
+       *   display name: 'OntologyVerificationState'
        */
-      isPubliclyAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationDate'
+       *   display name: 'ReceiptId'
        */
-      publicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransparencyId'
+       *   display name: 'RootCid'
        */
-      transparencyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,27 +256,27 @@ export interface RegulatoryTransparencyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ViewCount'
+       *   display name: 'VerifiedAt'
        */
-      viewCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryTransparencyRecord';
+    rid: 'ri.Assoc9411ItaConfindustriaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'transparencyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryTransparencyRecord = {
+export const Assoc9411ItaConfindustriaReceipt = {
   type: 'object',
-  apiName: 'RegulatoryTransparencyRecord',
+  apiName: 'Assoc9411ItaConfindustriaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'transparencyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryTransparencyRecord',
+    rid: 'ri.Assoc9411ItaConfindustriaReceipt',
   },
-} satisfies RegulatoryTransparencyRecord & {
+} satisfies Assoc9411ItaConfindustriaReceipt & {
   internalDoNotUseMetadata: { rid: string };
-} as RegulatoryTransparencyRecord;
+} as Assoc9411ItaConfindustriaReceipt;
